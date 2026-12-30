@@ -27,6 +27,15 @@ in
       default = { };
       description = "Base TOML settings as an attribute set, TOML string, or file path. Browser defaults are separate from writable GUI overrides.";
     };
+    colors = lib.mkOption {
+      type = lib.types.oneOf [
+        toml.type
+        lib.types.str
+        lib.types.path
+      ];
+      default = { };
+      description = "Color scheme as an attribute set, TOML string, or file path.";
+    };
     checkConfig = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -40,6 +49,14 @@ in
       source = import ./config_file.nix {
         inherit pkgs;
         inherit (cfg) settings package checkConfig;
+      };
+    };
+    xdg.configFile."luciole/colors.toml" = lib.mkIf (cfg.colors != { }) {
+      source = import ./config_file.nix {
+        inherit pkgs;
+        inherit (cfg) package;
+        settings = cfg.colors;
+        checkConfig = false;
       };
     };
   };
