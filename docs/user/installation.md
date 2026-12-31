@@ -268,6 +268,8 @@ Replace `your-user` with your username, then rebuild NixOS.
 
 Both home modules accept `settings` as an attribute set, a TOML string or a path to a TOML file, and validate it at build time by default. Omitting `settings` leaves `config.toml` untouched. The declarative base lives in `~/.config/luciole/config.toml`; changes made in Settings stay writable in `settings.toml` and take precedence. Reset a preference in Settings to use its declarative value again. See [configuration.md](configuration.md#files-and-precedence).
 
+Both home modules accept `colors` as an attribute set, a TOML string or a path to a TOML file, which is not validated at build time. Omitting `colors` leaves `colors.toml` untouched. The declarative base lives in `~/.config/luciole/colors.toml`.
+
 ### Binary cache
 
 Pre-built binaries are available on [Cachix](https://app.cachix.org/cache/noctalia). Add the cache to the NixOS configuration to avoid compiling locally:
